@@ -1,0 +1,38 @@
+services:
+  medscheduler-api-dev:
+    image: medscheduler-api
+    build:
+      context: .
+      dockerfile: MedScheduler.Api/Dockerfile
+    ports:
+      - "5000:5000"
+      - "5001:5001"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://0.0.0.0:5000
+      - ASPNETCORE_ALLOWEDHOSTS=*
+    restart: unless-stopped
+    networks:
+      - medscheduler-network
+
+  medscheduler-api-prod:
+    image: medscheduler-api
+    build:
+      context: .
+      dockerfile: MedScheduler.Api/Dockerfile
+    ports:
+      - "5002:5000"
+      - "5003:5001"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ASPNETCORE_URLS=http://0.0.0.0:5000
+      - ASPNETCORE_ALLOWEDHOSTS=*
+    restart: unless-stopped
+    networks:
+      - medscheduler-network
+    profiles:
+      - production
+
+networks:
+  medscheduler-network:
+    driver: bridge

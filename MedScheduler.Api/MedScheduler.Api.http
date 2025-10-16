@@ -1,0 +1,36 @@
+@MedScheduler.Api_HostAddress = http://localhost:5293
+
+### Teste do endpoint de login
+POST {{MedScheduler.Api_HostAddress}}/v1/auth/login
+Content-Type: application/json
+
+{
+  "email": "doctor@example.com",
+  "password": "123456"
+}
+
+### Teste com credenciais inválidas
+POST {{MedScheduler.Api_HostAddress}}/v1/auth/login
+Content-Type: application/json
+
+{
+  "email": "invalid@example.com",
+  "password": "wrongpassword"
+}
+
+### Teste com dados inválidos
+POST {{MedScheduler.Api_HostAddress}}/v1/auth/login
+Content-Type: application/json
+
+{
+  "email": "invalid-email",
+  "password": "123"
+}### Teste com email vazio
+POST {{MedScheduler.Api_HostAddress}}/v1/auth/login
+Content-Type: application/json
+
+{
+  "email": "",
+  "password": "123456"
+}
+
